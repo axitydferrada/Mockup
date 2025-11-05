@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Administrar Lista de Clientes</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.7.0/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.7/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="light">
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="main-sidebar fixed offcanvas shadow" data-toggle='offcanvas'>
+            <section class="sidebar">
+                <div class="logo-skf blue">
+                    <a href="#"><img src="assets/img/logo-skf.png" alt="SKF Logo"></a>
+                </div>
+                
+                <div class="relative">
+                    <div class="user-panel p-3 light">
+                        <div>
+                            <div class="float-left image">
+                                <img class="user_avatar" src="assets/img/u1.png" alt="Imagen de perfil">
+                            </div>
+                            <div class="float-left info">
+                                <span class="text-primary"><i class="icon-circle text-primary blink"></i> usuario@ejemplo.com</span>
+                                <h6 class="font-weight-light mt-2 mb-1">Administrador</h6>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-person_outline blue-text s-18"></i>
+                            <span>Ver/Editar Perfil</span>
+                            <i class="icon icon-angle-right s-18 pull-right"></i>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="administrar_usuarios_skf.html">
+                            <i class="icon icon-users blue-text s-18"></i>
+                            <span>Administrar Lista de Usuarios SKF</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="administrar_clientes.html" class="active">
+                            <i class="icon icon-users blue-text s-18"></i>
+                            <span>Administrar Lista de Clientes</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-business_center blue-text s-18"></i>
+                            <span>Prospección</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-pie-chart blue-text s-18"></i>
+                            <span>Disponibilidad</span>
+                            <span class="badge r-3 badge-success pull-right">Nuevo</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-line-chart blue-text s-18"></i>
+                            <span>Desempeño</span>
+                            <span class="badge r-3 badge-success pull-right">Nuevo</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-list blue-text s-18"></i>
+                            <span>Evaluaciones</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-exit_to_app blue-text s-18"></i>
+                            <span>Cerrar Sesión</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- Main content -->
+        <div class="has-sidebar-left">
+            <div class="pos-f-t">
+                <div class="collapse" id="navbarToggleExternalContent">
+                    <div class="bg-dark pt-2 pb-2 pl-4 pr-2">
+                        <div class="search-bar">
+                            <input class="transparent s-24 text-white b-0 font-weight-lighter w-128 height-50" type="text" placeholder="start typing...">
+                        </div>
+                        <a href="#" data-toggle="collapse" data-target="#navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation" class="paper-nav-toggle paper-nav-white active "><i></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="sticky">
+                <div class="navbar navbar-expand navbar-dark bd-navbar blue accent-3" style="align-items: start;">
+                    <div class="relative">
+                        <a href="#" data-toggle="push-menu" class="paper-nav-toggle pp-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                    <div class="mt-2 mr-5">
+                        <a href="#">
+                            <i class="icon icon-home text-white s-26"></i>
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-white h3 text-uppercase font-weight-bold">Bienvenido al programa SKF Smart Distribuidor</p>
+                    </div>
+                    <div class="ml-auto text-white s-12 mt-2 d-flex align-items-center" style="margin-right: 80px;">
+                        <label class="text-white mr-2 mb-0" for="paisSelector">País</label>
+                        <select id="paisSelector" class="form-control form-control-sm" style="width: 160px;">
+                            <option value="Chile">Chile</option>
+                            <option value="Peru" selected>Perú</option>
+                        </select>
+                    </div>
+                    <div class="mt-2 ml-3 mr-3 d-flex align-items-center">
+                        <button type="button" class="btn btn-sm" style="background-color: #0F59D6; color: white; border: 1px solid #4A90E2;" data-toggle="modal" data-target="#modalTerminos">
+                            Términos y condiciones
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="page height-full">
+                <header class="blue accent-3 relative">
+                    <div class="container-fluid text-white">
+                        <div class="row p-t-b-10">
+                            <div class="col">
+                                <h4>
+                                    <i class="icon icon-users"></i>
+                                    Administrar Lista de Clientes
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="row justify-content-between">
+                            <ul class="nav nav-material nav-material-white responsive-tab" id="v-pills-tab" role="tablist">
+                                <li><a class="nav-link active" href="#" data-tab="clientes"><i class="fas fa-building mr-2"></i>Clientes</a></li>
+                                <li><a class="nav-link" href="#" data-tab="usuarios"><i class="fas fa-user mr-2"></i>Usuarios</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="container-fluid mt-3">
+                    <!-- Tab Clientes -->
+                    <div id="tab-clientes" class="tab-content active">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card shadow">
+                                    <div class="card-header bg-white">
+                                        <h6 class="mt-1 mb-4">Empresas Clientes</h6>
+                                        <ul class="nav nav-tabs mt-2" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" href="#" data-subtab="clientes-listado"><i class="fas fa-list mr-1"></i>Listado</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" href="#" data-subtab="clientes-agregar"><i class="fas fa-plus mr-1"></i>Agregar</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Sub-tab Listado -->
+                                        <div id="subtab-clientes-listado" class="subtab-content active">
+                                            <!-- Filtros -->
+                                            <div class="row mb-3">
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Tipo de cliente</label>
+                                                    <select id="FilterTipoClienteClientes" class="form-control form-control-sm">
+                                                        <option value="">Todos los tipos</option>
+                                                        <option value="Distribuidor">Distribuidor</option>
+                                                        <option value="End user">End user</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Buscar por nombre de empresa</label>
+                                                    <input type="text" id="FilterEmpresa" class="form-control form-control-sm" placeholder="Ingrese nombre de empresa...">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Email corporativo</label>
+                                                    <input type="text" id="FilterEmailCorp" class="form-control form-control-sm" placeholder="Ingrese email...">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">&nbsp;</label>
+                                                    <div>
+                                                        <button id="ButtonSearchClientes" type="button" class="btn btn-outline-info btn-sm">
+                                                            <i class="fas fa-search mr-1"></i>Buscar
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Tabla -->
+                                            <div id="TablaClientesButtons" class="hide"></div>
+                                            <table id="TablaClientes" class="display responsive table table-lista table-bordered table-striped" style="width:100%">
+                                              <thead>
+                                                  <tr>
+                                                    <th>Nombre</th>
+                                                    <th>Tipo</th>
+                                                    <th>Segmento</th>
+                                                    <th>Customer Service Representative</th>
+                                                    <th>Ejecutivo Comercial</th>
+                                                    <th>Acciones</th>
+                                                  </tr>
+                                              </thead>
+                                            </table>
+                                        </div>
+                                        
+                                        <!-- Sub-tab Agregar -->
+                                        <div id="subtab-clientes-agregar" class="subtab-content" style="display: none;">
+                                            <form>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Nombre</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese nombre de la empresa">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Tipo</label>
+                                                            <select id="tipoClienteSelect" class="form-control">
+                                                                <option value="">Seleccione un tipo</option>
+                                                                <option value="Distribuidor">Distribuidor</option>
+                                                                <option value="End user">End user</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Segmento</label>
+                                                            <select class="form-control">
+                                                                <option value="">Seleccionar</option>
+                                                                <option value="55">Automotriz</option>
+                                                                <option value="67">Especialista en Condition Monitoring</option>
+                                                                <option value="66">Especialista en Lubricación</option>
+                                                                <option value="68">Especialista en Sellos</option>
+                                                                <option value="56">Industrial</option>
+                                                                <option value="57">Mixto</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group" id="divisionGroup">
+                                                            <label>División</label>
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <button type="button" class="btn btn-outline-primary btn-sm" id="btnModalDivision" data-toggle="modal" data-target="#modalDivision">
+                                                                    <i class="fas fa-plus"></i> Agregar División
+                                                                </button>
+                                                            </div>
+                                                            <ul id="listaDivisiones" class="list-group" style="max-height: 150px; overflow-y: auto;">
+                                                                <!-- Las divisiones se agregarán aquí dinámicamente -->
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Customer Service Representative</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese nombre del CSR">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Ejecutivo Comercial</label>
+                                                            <select class="form-control">
+                                                                <option value="">Seleccione un ejecutivo comercial</option>
+                                                                <option value="Carlos Eduardo González Martínez">Carlos Eduardo González Martínez</option>
+                                                                <option value="Ana María López Silva">Ana María López Silva</option>
+                                                                <option value="Roberto Mendoza Torres">Roberto Mendoza Torres</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Ubicación</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese ubicación">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Año de Inicio</label>
+                                                            <select class="form-control">
+                                                                <option value="">Seleccione año</option>
+                                                                <option value="2024">2024</option>
+                                                                <option value="2023">2023</option>
+                                                                <option value="2022">2022</option>
+                                                                <option value="2021">2021</option>
+                                                                <option value="2020">2020</option>
+                                                                <option value="2019">2019</option>
+                                                                <option value="2018">2018</option>
+                                                                <option value="2017">2017</option>
+                                                                <option value="2016">2016</option>
+                                                                <option value="2015">2015</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Dirección</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese dirección">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Teléfono</label>
+                                                            <input type="tel" class="form-control" placeholder="+56 2 1234 5678">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>WhatsApp</label>
+                                                            <input type="tel" class="form-control" placeholder="+56 9 1234 5678">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Web</label>
+                                                            <input type="url" class="form-control" placeholder="https://www.ejemplo.com">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label text-muted">Datos de Power BI...</label>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label text-muted">Redes sociales...</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <button type="submit" class="btn btn-primary">
+                                                            <i class="fas fa-save mr-1"></i>Guardar Cliente
+                                                        </button>
+                                                        <button type="button" class="btn btn-secondary ml-2">
+                                                            <i class="fas fa-times mr-1"></i>Cancelar
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Usuarios -->
+                    <div id="tab-usuarios" class="tab-content" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card shadow">
+                                    <div class="card-header bg-white">
+                                        <h6 class="mt-1 mb-4">Usuarios</h6>
+                                        <ul class="nav nav-tabs mt-2" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" href="#" data-subtab="usuarios-listado"><i class="fas fa-list mr-1"></i>Listado</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" href="#" data-subtab="usuarios-agregar"><i class="fas fa-plus mr-1"></i>Agregar</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Sub-tab Listado -->
+                                        <div id="subtab-usuarios-listado" class="subtab-content active">
+                                            <!-- Filtros -->
+                                            <div class="row mb-3">
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Tipo de cliente</label>
+                                                    <select id="FilterTipoCliente" class="form-control form-control-sm">
+                                                        <option value="">Todos los tipos</option>
+                                                        <option value="Distribuidor">Distribuidor</option>
+                                                        <option value="End user">End user</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Nombre cliente</label>
+                                                    <input type="text" id="FilterNombreCliente" class="form-control form-control-sm" placeholder="Ingrese nombre del cliente...">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">Nombre de usuario</label>
+                                                    <input type="text" id="FilterNombreUsuario" class="form-control form-control-sm" placeholder="Ingrese nombre del usuario...">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label">&nbsp;</label>
+                                                    <div>
+                                                        <button id="ButtonSearch" type="button" class="btn btn-outline-info btn-sm">
+                                                            <i class="fas fa-search mr-1"></i>Buscar
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Tabla -->
+                                            <div id="TablaButoons" class="hide"></div>
+                                            <table id="Tabla" class="display responsive table table-lista table-bordered table-striped" style="width:100%">
+                                              <thead>
+                                                  <tr>
+                                                    <th>Mail</th>
+                                                    <th>Nombre</th>
+                                                    <th>Apellido</th>
+                                                    <th>Cliente</th>
+                                                    <th>Tipo de cliente</th>
+                                                    <th>División</th>
+                                                    <th>Acciones</th>
+                                                  </tr>
+                                              </thead>
+                                            </table>
+                                        </div>
+                                        
+                                        <!-- Sub-tab Agregar -->
+                                        <div id="subtab-usuarios-agregar" class="subtab-content" style="display: none;">
+                                            <form>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Email</label>
+                                                            <input type="email" class="form-control" placeholder="Ingrese email del usuario">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Nombre</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese nombre">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Apellido</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese apellido">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Cliente</label>
+                                                            <select id="clienteSelect" class="form-control">
+                                                                <option value="">Seleccione un cliente</option>
+                                                                <option value="Tecnología Avanzada S.A." data-tipo="Distribuidor">Tecnología Avanzada S.A. (Distribuidor)</option>
+                                                                <option value="Industrias del Norte Ltda." data-tipo="End user">Industrias del Norte Ltda. (End user)</option>
+                                                                <option value="Comercial Sur SpA" data-tipo="Distribuidor">Comercial Sur SpA (Distribuidor)</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group" id="divisionUsuarioGroup" style="display: none;">
+                                                            <label>División</label>
+                                                            <select class="form-control" id="divisionUsuarioSelect">
+                                                                <option value="">Seleccione una división</option>
+                                                                <option value="División Norte">División Norte</option>
+                                                                <option value="División Centro">División Centro</option>
+                                                                <option value="División Sur">División Sur</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Perfil</label>
+                                                            <select class="form-control">
+                                                                <option value="">Seleccione un perfil</option>
+                                                                <option value="Administrador">Administrador</option>
+                                                                <option value="Usuario">Usuario</option>
+                                                                <option value="Supervisor">Supervisor</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Cargo</label>
+                                                            <input type="text" class="form-control" placeholder="Ingrese cargo">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Foto de Perfil</label>
+                                                            <div class="d-flex align-items-center">
+                                                                <img id="previewFoto" src="assets/img/u1.png" alt="Foto de perfil" class="rounded-circle mr-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                                                <div>
+                                                                    <input type="file" id="fotoInput" class="d-none" accept="image/*">
+                                                                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('fotoInput').click()">
+                                                                        <i class="fas fa-camera mr-1"></i>Seleccionar Foto
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Contraseña</label>
+                                                            <input type="password" class="form-control" placeholder="Ingrese contraseña">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Confirmar Contraseña</label>
+                                                            <input type="password" class="form-control" placeholder="Confirme la contraseña">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <button type="submit" class="btn btn-primary">
+                                                            <i class="fas fa-save mr-1"></i>Guardar Usuario
+                                                        </button>
+                                                        <button type="button" class="btn btn-secondary ml-2">
+                                                            <i class="fas fa-times mr-1"></i>Cancelar
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear División -->
+    <div class="modal fade" id="modalDivision" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Crear Nueva División</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre de la División</label>
+                        <input type="text" id="nuevaDivision" class="form-control" placeholder="Ingrese nombre de la división">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="guardarDivision">Crear División</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Términos y Condiciones -->
+    <div class="modal fade" id="modalTerminos" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos y Condiciones</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Aquí van los términos y condiciones del sistema SKF Smart Distribuidor.</p>
+                    <p>Este contenido sería cargado dinámicamente desde la base de datos en el proyecto real.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.7/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.7/js/responsive.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/distribuidor/index.js"></script>
+
+
+</body>
+</html>

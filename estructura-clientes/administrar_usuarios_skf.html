@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Administrar Lista de Usuarios SKF</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.7.0/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.7/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="light">
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="main-sidebar fixed offcanvas shadow" data-toggle='offcanvas'>
+            <section class="sidebar">
+                <div class="logo-skf blue">
+                    <a href="#"><img src="assets/img/logo-skf.png" alt="SKF Logo"></a>
+                </div>
+                
+                <div class="relative">
+                    <div class="user-panel p-3 light">
+                        <div>
+                            <div class="float-left image">
+                                <img class="user_avatar" src="assets/img/u1.png" alt="Imagen de perfil">
+                            </div>
+                            <div class="float-left info">
+                                <span class="text-primary"><i class="icon-circle text-primary blink"></i> usuario@ejemplo.com</span>
+                                <h6 class="font-weight-light mt-2 mb-1">Administrador</h6>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-person_outline blue-text s-18"></i>
+                            <span>Ver/Editar Perfil</span>
+                            <i class="icon icon-angle-right s-18 pull-right"></i>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="administrar_usuarios_skf.html" class="active">
+                            <i class="icon icon-users blue-text s-18"></i>
+                            <span>Administrar Lista de Usuarios SKF</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="administrar_clientes.html">
+                            <i class="icon icon-users blue-text s-18"></i>
+                            <span>Administrar Lista de Clientes</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-business_center blue-text s-18"></i>
+                            <span>Prospección</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-pie-chart blue-text s-18"></i>
+                            <span>Disponibilidad</span>
+                            <span class="badge r-3 badge-success pull-right">Nuevo</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-line-chart blue-text s-18"></i>
+                            <span>Desempeño</span>
+                            <span class="badge r-3 badge-success pull-right">Nuevo</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-list blue-text s-18"></i>
+                            <span>Evaluaciones</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="icon icon-exit_to_app blue-text s-18"></i>
+                            <span>Cerrar Sesión</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- Main content -->
+        <div class="has-sidebar-left">
+            <div class="pos-f-t">
+                <div class="collapse" id="navbarToggleExternalContent">
+                    <div class="bg-dark pt-2 pb-2 pl-4 pr-2">
+                        <div class="search-bar">
+                            <input class="transparent s-24 text-white b-0 font-weight-lighter w-128 height-50" type="text" placeholder="start typing...">
+                        </div>
+                        <a href="#" data-toggle="collapse" data-target="#navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation" class="paper-nav-toggle paper-nav-white active "><i></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="sticky">
+                <div class="navbar navbar-expand navbar-dark bd-navbar blue accent-3" style="align-items: start;">
+                    <div class="relative">
+                        <a href="#" data-toggle="push-menu" class="paper-nav-toggle pp-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                    <div class="mt-2 mr-5">
+                        <a href="#">
+                            <i class="icon icon-home text-white s-26"></i>
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-white h3 text-uppercase font-weight-bold">Bienvenido al programa SKF Smart Distribuidor</p>
+                    </div>
+                    <div class="ml-auto text-white s-12 mt-2 d-flex align-items-center" style="margin-right: 80px;">
+                        <label class="text-white mr-2 mb-0" for="paisSelector">País</label>
+                        <select id="paisSelector" class="form-control form-control-sm" style="width: 160px;">
+                            <option value="Chile">Chile</option>
+                            <option value="Peru" selected>Perú</option>
+                        </select>
+                    </div>
+                    <div class="mt-2 ml-3 mr-3 d-flex align-items-center">
+                        <button type="button" class="btn btn-sm" style="background-color: #0F59D6; color: white; border: 1px solid #4A90E2;" data-toggle="modal" data-target="#modalTerminos">
+                            Términos y condiciones
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="page height-full">
+                <header class="blue accent-3 relative">
+                    <div class="container-fluid text-white">
+                        <div class="row p-t-b-10">
+                            <div class="col">
+                                <h4>
+                                    <i class="icon icon-users"></i>
+                                    Administrar Lista de Usuarios SKF
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="row justify-content-between">
+                            <ul class="nav nav-material nav-material-white responsive-tab" id="v-pills-tab" role="tablist">
+                                <li><a class="nav-link active" href="#" data-tab="listado"><i class="fas fa-list mr-1"></i>Listado</a></li>
+                                <li><a class="nav-link" href="#" data-tab="agregar"><i class="fas fa-plus mr-1"></i>Agregar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="container-fluid mt-3">
+                    <!-- Tab Listado -->
+                    <div id="tab-listado" class="tab-content active">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card shadow">
+                                    <div class="card-header bg-white">
+                                        <h6 class="mb-0">Listado de Usuarios SKF</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Tabla -->
+                                        <div id="TablaButoons" class="hide"></div>
+                                        <table id="Tabla" class="display responsive table table-lista table-bordered table-striped" style="width:100%">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nombres</th>
+                                                    <th>Apellidos</th>
+                                                    <th>Correo</th>
+                                                    <th>Teléfono</th>
+                                                    <th>Países</th>
+                                                    <th>Acciones</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Agregar -->
+                    <div id="tab-agregar" class="tab-content" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card shadow">
+                                    <div class="card-header bg-white">
+                                        <h6 class="mb-0">Agregar Usuario SKF</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Nombres</label>
+                                                        <input type="text" class="form-control" placeholder="Ingrese nombres">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Apellidos</label>
+                                                        <input type="text" class="form-control" placeholder="Ingrese apellidos">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Correo</label>
+                                                        <input type="email" class="form-control" placeholder="usuario@skf.com">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Teléfono</label>
+                                                        <input type="text" class="form-control" placeholder="+56 9 1234 5678">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Países</label>
+                                                        <input type="text" class="form-control" placeholder="Chile, Perú">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Perfil</label>
+                                                        <select class="form-control">
+                                                            <option value="">Seleccione un perfil</option>
+                                                            <option value="administrador_skf">Administrador SKF</option>
+                                                            <option value="general_ejecutivos_skf">General Ejecutivos SKF</option>
+                                                            <option value="especifico_skf">Especifico SKF</option>
+                                                            <option value="administracion_marketing">ADMINISTRACIÓN Marketing</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Foto de Perfil</label>
+                                                        <div class="d-flex align-items-center">
+                                                            <img id="previewFotoSKF" src="assets/img/u1.png" alt="Foto de perfil" class="rounded-circle mr-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                                            <div>
+                                                                <input type="file" id="fotoInputSKF" class="d-none" accept="image/*">
+                                                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('fotoInputSKF').click()">
+                                                                    <i class="fas fa-camera mr-1"></i>Seleccionar Foto
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Clientes para visualizar</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="clientesAsignados" value="0 clientes seleccionados" readonly style="cursor: pointer;" data-toggle="modal" data-target="#modalClientes">
+                                                            <div class="input-group-append">
+                                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalClientes">
+                                                                    <i class="fas fa-search"></i> Seleccionar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="fas fa-save mr-1"></i>Guardar Usuario
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary ml-2">
+                                                        <i class="fas fa-times mr-1"></i>Cancelar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Seleccionar Clientes -->
+    <div class="modal fade" id="modalClientes" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Seleccionar Clientes para visualizar</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Filtros -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <input type="text" id="filtroNombre" class="form-control form-control-sm" placeholder="Filtrar por nombre...">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filtroPais" class="form-control form-control-sm">
+                                <option value="">Todos los países</option>
+                                <option value="Chile">Chile</option>
+                                <option value="Perú">Perú</option>
+                                <option value="Colombia">Colombia</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filtroTipo" class="form-control form-control-sm">
+                                <option value="">Todos los tipos</option>
+                                <option value="Distribuidor">Distribuidor</option>
+                                <option value="Cliente Final">Cliente Final</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Tabla -->
+                    <table id="tablaModalClientes" class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th width="50"><input type="checkbox" id="selectAll"></th>
+                                <th>Nombre</th>
+                                <th>País</th>
+                                <th>Tipo</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="cliente-check" data-id="1" data-nombre="Tecnología Avanzada S.A."></td>
+                                <td>Tecnología Avanzada S.A.</td>
+                                <td>Chile</td>
+                                <td>Distribuidor</td>
+
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="cliente-check" data-id="2" data-nombre="Industrias del Norte Ltda."></td>
+                                <td>Industrias del Norte Ltda.</td>
+                                <td>Perú</td>
+                                <td>Cliente Final</td>
+
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="cliente-check" data-id="3" data-nombre="Comercial Sur SpA"></td>
+                                <td>Comercial Sur SpA</td>
+                                <td>Colombia</td>
+                                <td>Distribuidor</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="confirmarSeleccion">Confirmar Selección</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Términos y Condiciones -->
+    <div class="modal fade" id="modalTerminos" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos y Condiciones</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Aquí van los términos y condiciones del sistema SKF Smart Distribuidor.</p>
+                    <p>Este contenido sería cargado dinámicamente desde la base de datos en el proyecto real.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.0/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.7/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.7/js/responsive.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/usuarios-skf/index.js"></script>
+
+</body>
+</html>
